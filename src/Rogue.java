@@ -9,7 +9,8 @@ public class Rogue extends Hero {
 
     @Override
     public boolean isCellVisible(Position position) {
-        return false;
+        return Math.abs(this.getPosition().getX() - position.getX()) <= 5
+                && Math.abs(this.getPosition().getY() - position.getY()) <= 5;
     }
 
 
@@ -25,4 +26,8 @@ public class Rogue extends Hero {
         setStaminaLevel(getStaminaLevel() - getPassiveStamina());
     }
 
+    @Override
+    public String getIcon() {
+        return "R";
+    }
 }

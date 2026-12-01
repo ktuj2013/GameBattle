@@ -9,7 +9,8 @@ public class Priest extends Hero {
 
     @Override
     public boolean isCellVisible(Position position) {
-        return false;
+        return Math.abs(this.getPosition().getX() - position.getX()) <= 5
+                && Math.abs(this.getPosition().getY() - position.getY()) <= 5;
     }
 
 
@@ -30,5 +31,10 @@ public class Priest extends Hero {
         setArmor(getArmorLevel() + 4 * getPassiveStamina());
         setHpLevel(getHpLevel() + getPassiveStamina());
         setStaminaLevel(getStaminaLevel() - getPassiveStamina());
+    }
+
+    @Override
+    public String getIcon() {
+        return "P";
     }
 }

@@ -91,7 +91,13 @@ public abstract class Hero implements Damageable{
         setStaminaLevel(getStaminaLevel() - 2);
     }
 
+    public void move(Hero hero) {
+        System.out.println("Choose your way");
+        System.out.println("W - вперёд, A - направо, D - налево, S - назад");
+    }
     public abstract boolean isCellVisible(Position position);
+
+    public abstract String getIcon();
 
     @Override
     public String toString() {

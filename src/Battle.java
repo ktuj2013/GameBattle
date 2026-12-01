@@ -249,30 +249,25 @@ public class Battle {
         hero.passive();
     }
 
-    public String[][] dungeon(Hero hero) {
 
-        String[][] map = new String[50][50];
-        for(int i = 0; i < map.length; i++) {
-            map[i][0] = "|";
-            map[i][map.length - 1] = "|";
-        }
-        //top.append("\n-----------------------------");
-        for(int j = 0; j < map.length; j++) {
-            for (int k = 0; k < map[j].length; k++) {
-                if (j == 0 || j == map.length - 1) {
-                    map[j][k] = "-";
+
+    public String[][] dungeon(int width, int height, Hero hero, Hero hero1) {
+
+        String[][] map = new String[height][width];
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                if (!hero.isCellVisible(new Position(j, i))) {
+                    map[i][j] = " ";
+                } else {
+                    map[i][j] = "*";
                 }
-                if (!hero.isCellVisible(new Position(k, j))) {
-                    map[j][k] = " ";
-                }
-                System.out.print(map[j][k]);
             }
-            System.out.println();
         }
+
+        map[hero.getPosition().getY()][hero.getPosition().getX()] = hero.getIcon();
+        map[hero1.getPosition().getY()][hero1.getPosition().getX()] = hero1.getIcon();
         return map;
     }
-
-
 }
 
 

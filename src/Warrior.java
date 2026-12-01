@@ -31,4 +31,9 @@ public class Warrior extends Hero {
         return Math.abs(this.getPosition().getX() - position.getX()) <= 5
         && Math.abs(this.getPosition().getY() - position.getY()) <= 5;
     }
+
+    @Override
+    public String getIcon() {
+        return "W";
+    }
 }
